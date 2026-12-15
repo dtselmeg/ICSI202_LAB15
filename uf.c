@@ -36,4 +36,16 @@ int uf_find(WeightedUF *p_uf, int p)
 void uf_union(WeightedUF *p_uf, int p, int q)
 {
 	/* Энд функцийг хэрэгжүүлнэ үү */
+	int root_p = uf_find(p_uf, p);
+	int root_q = uf_find(p_uf, q);
+	if (root_p == root_q)
+		return;
+
+	if (p_uf->sz[root_p] < p_uf->sz[root_q]) {
+		p_uf->id[root_p] = root_q;
+		p_uf->sz[root_q] += p_uf->sz[root_p];
+	} else {
+		p_uf->id[root_q] = root_p;
+		p_uf->sz[root_p] += p_uf->sz[root_q];
+	}
 }
