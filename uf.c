@@ -5,6 +5,11 @@ void uf_init(WeightedUF *p_uf, int n)
 	p_uf->N = n;
 	p_uf->id = (int *) malloc(sizeof(int) * n);
 	p_uf->sz = (int *) malloc(sizeof(int) * n);	
+	if (p_uf->id == NULL || p_uf->sz == NULL) {
+		free(p_uf->id);
+		free(p_uf->sz);
+		exit(EXIT_FAILURE);
+	}
 	int i;
 	for (i = 0; i < n; i++) {
 		p_uf->id[i] = i;
@@ -15,11 +20,17 @@ void uf_init(WeightedUF *p_uf, int n)
 int uf_connected(WeightedUF *p_uf, int p, int q)
 {
 	/* Энд функцийг хэрэгжүүлнэ үү */
+	return uf_find(p_uf, p) == uf_find(p_uf, q);
 }
 
 int uf_find(WeightedUF *p_uf, int p)
 {
 	/* Энд функцийг хэрэгжүүлнэ үү */
+	while (p != p_uf->id[p]) {
+		p_uf->id[p] = p_uf->id[p_uf->id[p]];
+		p = p_uf->id[p];
+	}
+	return p;
 }
 
 void uf_union(WeightedUF *p_uf, int p, int q)
